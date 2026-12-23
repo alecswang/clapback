@@ -159,7 +159,7 @@ heartbeat.unref();
 server.listen(PORT, () => {
   const ip = lanAddress();
   console.log('');
-  console.log('  Clapback is running.');
+  console.log('  Bad Takes is running.');
   console.log(`  Big screen:  http://localhost:${PORT}/host`);
   console.log(`  Phones:      ${PUBLIC_URL || (ip ? `http://${ip}:${PORT}` : `http://localhost:${PORT}`)}`);
   console.log(`  Watch alone: http://localhost:${PORT}/demo`);

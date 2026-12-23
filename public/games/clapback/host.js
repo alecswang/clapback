@@ -286,7 +286,7 @@ function howTo() {
     [h('h1', { class: 'cb-title display' }, 'How to play')],
     [h('div', { class: 'cb-ht-phone' }, mini('q', 'A terrible name for a strip club'), mini('field', 'type here_'))],
     [h('div', { class: 'cb-ht-duel' }, mini('a', 'Answer one'), h('span', { class: 'cb-vs display in' }, 'vs'), mini('a', 'Answer two'))],
-    [h('div', { class: 'cb-ht-duel' }, mini('a win', 'Every vote'), h('span', { class: 'cb-ht-stamp display' }, 'Clapback!'))],
+    [h('div', { class: 'cb-ht-duel' }, mini('a win', 'Every vote'), h('span', { class: 'cb-ht-stamp display' }, 'Hot take!'))],
     [h('div', { class: 'cb-ht-rounds' }, h('b', { class: 'display' }, '1\u00d7'), h('b', { class: 'display' }, '2\u00d7'), h('b', { class: 'display' }, '3\u00d7'))],
     [h('h1', { class: 'cb-title display' }, 'Grab your phone')],
   ];
@@ -490,7 +490,7 @@ const FINAL_TB = 2.6;
 function bannerEl(tb, sub) {
   return h('div', { class: 'cb-banner', style: `--tb:${tb.toFixed(2)}s`, 'aria-hidden': 'true' },
     h('div', { class: 'cb-band' },
-      h('div', { class: 'cb-band-word display grad' }, 'Clapback!'),
+      h('div', { class: 'cb-band-word display grad' }, 'Hot take!'),
       h('div', { class: 'cb-band-sub display' }, sub)));
 }
 
@@ -508,7 +508,7 @@ function finalReveal(g) {
         h('span', { class: 'cb-tile-meta' },
           chip(r.author),
           h('span', { class: 'cb-tile-points display' }, `+${fmt(r.points)}`)),
-        r.tag && h('span', { class: 'cb-stamp display' }, 'Clapback!')))));
+        r.tag && h('span', { class: 'cb-stamp display' }, 'Hot take!')))));
   return { el, banner: sweep && bannerEl(FINAL_TB, `${sweep.author.name} got every vote`) };
 }
 

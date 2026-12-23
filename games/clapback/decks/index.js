@@ -1,7 +1,7 @@
 'use strict';
 
 // The prompt decks the host picks from in the lobby. POOL is head-to-head
-// prompts (rounds one and two), FINAL is the Pile-On.
+// prompts (rounds one and two), FINAL is the Free-For-All.
 const DECKS = [
   { id: 'nsfw', name: 'NSFW', blurb: 'Sex, drinking, exes, bad decisions. Adults only.', ...require('./nsfw') },
   { id: 'classic', name: 'Classic', blurb: 'Everyday stuff. Clean, fine for anyone.', ...require('./classic') },

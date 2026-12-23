@@ -38,7 +38,7 @@ const btnVoice = h('button', { class: 'ctl', onclick: () => toggleVoice() }, 'Vo
 const btnFull = h('button', { class: 'ctl', title: 'F', onclick: () => fullscreen() }, 'Fullscreen');
 
 app.append(
-  h('header', { class: 'top' }, h('div', { class: 'logo display' }, 'Clap', h('b', null, 'back')), topJoin),
+  h('header', { class: 'top' }, h('div', { class: 'logo display' }, 'Bad', h('b', null, 'Takes')), topJoin),
   stage,
   h('footer', { class: 'ctls' }, btnSkip, btnEnd, btnNew, btnSound, btnMusic, btnVoice, btnFull),
   h('div', { class: 'offline-flag' }, 'Reconnecting'),

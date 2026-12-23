@@ -7,6 +7,8 @@
 .cb-title { font-size: 12rem; margin: 0.4rem 0 1rem; text-shadow: 0.035em 0.03em 0 var(--red); animation: slap 0.55s var(--out) both; --tilt: -2deg; rotate: var(--tilt); }
 .cb-title.small { font-size: 5.6rem; margin: 0.2rem 0 1.4rem; --tilt: 0deg; }
 .cb-intro { text-align: center; display: flex; flex-direction: column; align-items: center; }
+/* A round name is one line. "Free-For-All" would otherwise break at a hyphen. */
+.cb-intro .cb-title { white-space: nowrap; }
 .cb-blurb { font-size: 2.3rem; font-weight: 700; max-width: 52rem; background: var(--paper); padding: 0.3em 0.6em; border: var(--line-w) solid var(--ink); animation: slide-up 0.45s var(--out) 0.35s both; }
 
 .cb-write { display: flex; flex-direction: column; align-items: center; gap: 1.4rem; text-align: center; width: 100%; }

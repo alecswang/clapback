@@ -5,17 +5,17 @@
 export const LINES = {
   // The how-to, read in order, one line per slide.
   howto: [
-    'Welcome to Clapback. Here is how this goes.',
+    'Welcome to Bad Takes. Here is how this goes.',
     'The game deals you two random prompts on your phone. Write the funniest answer you can. Or the filthiest. Ideally both.',
     'One other player gets the same prompt. Everybody else votes for the answer they like better.',
-    'Points go by share of the vote. Take every single vote, and that is a Clapback.',
+    'Points go by share of the vote. Take every single vote, and that is a Hot Take.',
     'Round two counts double. The last round counts triple, and everybody answers the same prompt.',
     'You cannot vote for yourself. I will know. Now grab your phone.',
   ],
   intro: [
     null,
     [
-      'Welcome to Clapback. Your friends are about to find out how disgusting you are.',
+      'Welcome to Bad Takes. Your friends are about to find out how disgusting you are.',
       'Round one. Two prompts each. Say the thing you would never say sober.',
     ],
     [
@@ -24,8 +24,8 @@ export const LINES = {
     ],
     [
       'Last round. One prompt, everybody answers. Nowhere to hide, nobody to blame.',
-      'The Pile-On. Everybody answers the same thing. This is where friendships end.',
-      'The Pile-On. AAAAAAAAAAAH! Sorry. I get excited. One prompt, everybody answers.',
+      'The Free-For-All. Everybody answers the same thing. This is where friendships end.',
+      'The Free-For-All. AAAAAAAAAAAH! Sorry. I get excited. One prompt, everybody answers.',
     ],
   ],
   write: [
@@ -38,10 +38,10 @@ export const LINES = {
   pileOn: ['Everybody answers this one.'],
   or: ['Or.', 'Versus.', 'Or, God help us.', 'Or, somehow.'],
   knockout: [
-    'Clapback! Every single vote. That is not a win, that is a crime scene.',
-    'Clapback! Loser, take your phone and go stand in the corner.',
-    'Clapback! Somebody just got ended in front of everyone.',
-    'AAAAAAAAAAAAAAH! Clapback! Every. Single. Vote. AAAAAAAAH!',
+    'Hot take! Every single vote. That is not a win, that is a crime scene.',
+    'Hot take! Loser, take your phone and go stand in the corner.',
+    'Hot take! Somebody just got ended in front of everyone.',
+    'AAAAAAAAAAAAAAH! Hot take! Every. Single. Vote. AAAAAAAAH!',
   ],
   win: [
     'The room has spoken, and it chose violence.',
@@ -61,7 +61,7 @@ export const LINES = {
     'Scores. Look at the top. As usual, I assume.',
   ],
   fvote: ['Vote for your favorites. Not your own. I can see you.', 'Pick the funniest. Loyalty is dead. Vote with your crotch.'],
-  sweep: ['Clapback! Every single vote. The rest of you should be ashamed.', 'Clapback! A clean sweep. Nothing clean about that answer though.'],
+  sweep: ['Hot take! Every single vote. The rest of you should be ashamed.', 'Hot take! A clean sweep. Nothing clean about that answer though.'],
   favorite: ['The crowd has a favorite, for some reason.', 'Crowd favorite. Do with that what you will.'],
   over: [
     'We have a winner. Everyone else, please reflect on your choices.',

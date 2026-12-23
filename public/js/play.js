@@ -126,7 +126,7 @@ function showForm() {
     if (code.value.length === 4 && !name.value) name.focus();
   });
   const form = h('form', { class: 'p-form' },
-    h('div', { class: 'p-logo display' }, 'Clap', h('b', null, 'back')),
+    h('div', { class: 'p-logo display' }, 'Bad', h('b', null, 'Takes')),
     // Someone who scanned the QR code already knows what this is.
     !urlCode && h('p', { class: 'p-pitch' }, 'A party game for one big screen. Everyone plays from a phone.'),
     h('label', { class: 'eyebrow', htmlFor: 'f-code' }, 'Room code'), code,

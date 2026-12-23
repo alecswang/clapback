@@ -148,7 +148,7 @@ function vote(g, api) {
 function reveal(g) {
   if (!g.mine) return wait('Look up.');
   return h('div', { class: 'p-wait' },
-    g.mine.tag && h('div', { class: 'p-tag display' }, 'Clapback!'),
+    g.mine.tag && h('div', { class: 'p-tag display' }, 'Hot take!'),
     h('h1', { class: 'display p-big' }, `+${fmt(g.mine.points)}`));
 }
 
@@ -206,7 +206,7 @@ function finalVote(g, api) {
 function finalReveal(g) {
   if (!g.mine) return wait('Look up.');
   return h('div', { class: 'p-wait' },
-    g.mine.tag && h('div', { class: 'p-tag display' }, 'Clapback!'),
+    g.mine.tag && h('div', { class: 'p-tag display' }, 'Hot take!'),
     h('h1', { class: 'display p-big' }, `+${fmt(g.mine.points)}`));
 }
 

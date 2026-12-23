@@ -6,7 +6,7 @@ const { DECKS, deckById } = require('./decks');
 // new room or a rematch keeps getting prompts nobody has seen recently.
 const SEEN = {};
 
-// Clapback: everyone answers prompts in secret, the room votes on each pair,
+// Bad Takes: everyone answers prompts in secret, the room votes on each pair,
 // and the last round puts every answer to one prompt on the board at once.
 
 const T = {
@@ -26,7 +26,7 @@ const T = {
   finalReveal: 15000,
 };
 const ANSWER_MAX = 70;
-const ROUND_NAMES = ['', 'Round One', 'Round Two', 'The Pile-On'];
+const ROUND_NAMES = ['', 'Round One', 'Round Two', 'Free-For-All'];
 const ROUND_BLURBS = [
   '',
   'Two prompts each. Be funnier than the other person.',
@@ -337,7 +337,7 @@ class Clapback {
     this.ctx.sync();
   }
 
-  // ---- the Pile-On --------------------------------------------------------
+  // ---- the Free-For-All --------------------------------------------------------
 
   beginFinalVote() {
     const f = this.final;
@@ -587,8 +587,10 @@ class Clapback {
 }
 
 module.exports = {
+  // The game was first called Clapback. The id, the folder and the sweep tag
+  // keep that name so saved rooms and recordings still line up.
   id: 'clapback',
-  name: 'Clapback',
+  name: 'Bad Takes',
   tagline: 'Say the worst thing you can think of. Your friends vote on who said it better.',
   decks: DECKS.map(({ id, name, blurb }) => ({ id, name, blurb })),
   min: 3,

@@ -1,4 +1,4 @@
-# Clapback
+# Bad Takes
 
 A free party game for one shared screen. The laptop or TV shows the game and everyone plays from a phone browser. Nobody installs anything or makes an account.
 
@@ -21,9 +21,9 @@ The big screen plays a synthesized funk loop and an announcer that reads the pro
 
 ## Games
 
-**Clapback** takes 3 to 10 players and about 15 minutes. Each player gets two prompts and answers them in secret. Every prompt went to two players, so the room sees both answers side by side and votes. Round two is worth double. In the last round everyone answers the same prompt and everyone votes.
+**Bad Takes** takes 3 to 10 players and about 15 minutes. Each player gets two prompts and answers them in secret. Every prompt went to two players, so the room sees both answers side by side and votes. Round two is worth double. In the last round, the Free-For-All, everyone answers the same prompt and everyone votes, for triple.
 
-Points follow the vote share. A win adds a bonus. Taking every vote, with at least two voters, adds a bigger one and slams a CLAPBACK banner across the screen. The same rule applies in the last round. A blank answer hands the other player the points. Two identical answers score nothing.
+Points follow the vote share. A win adds a bonus. Taking every vote, with at least two voters, adds a bigger one and slams a HOT TAKE banner across the screen. The same rule applies in the last round. A blank answer hands the other player the points. Two identical answers score nothing.
 
 Prompts come from one of four decks, picked with the chips on the big-screen lobby: NSFW (adults only, the default), Classic (clean), Online (phones, group chats, dating apps) and Unhinged (weird what-ifs). Each holds about 150 head-to-head prompts and 30 last-round prompts in `games/clapback/decks/`. The server remembers which prompts it has dealt from each deck, so repeat games stay fresh. Add your own inside jokes to any deck, then rerun `npm run voice`.
 
@@ -49,4 +49,4 @@ Open `http://localhost:3030/demo` to watch a full game play itself. The page sho
 
 ## Add a game
 
-A game is two folders. `games/<id>/index.js` holds the rules and runs on the server. `public/games/<id>/` holds `host.js` for the big screen and `play.js` for phones. Register the game in `games/index.js` and `public/games/registry.js`. The lobby, room codes, reconnects, timers and player chips are already shared. So is the game feel in `public/js/juice.js`: springs for anything that gets hit, paper bursts, rings, confetti and numbers that roll up. `games/clapback` is the reference.
+A game is two folders. `games/<id>/index.js` holds the rules and runs on the server. `public/games/<id>/` holds `host.js` for the big screen and `play.js` for phones. Register the game in `games/index.js` and `public/games/registry.js`. The lobby, room codes, reconnects, timers and player chips are already shared. So is the game feel in `public/js/juice.js`: springs for anything that gets hit, paper bursts, rings, confetti and numbers that roll up. `games/clapback` is the reference. It is Bad Takes: the game was first called Clapback, and the folder, the repo and the web address kept that name.
