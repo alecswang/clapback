@@ -41,7 +41,7 @@ The pages count visits with GoatCounter. It sets no cookies and collects no pers
 
 ## Test alone
 
-Open `http://localhost:3030/demo` to watch a full game play itself. The page shows the big screen next to four phones on autopilot, with a caption for each phase. The Start at buttons jump straight to round two or the last round (`/demo?round=3`).
+Open `http://localhost:3030/demo` to watch a full game play itself. The page shows the big screen next to four phones on autopilot, with a caption for each phase. The Start at buttons jump straight to round two or the last round (`/demo?round=3`). The fake phones answer from `public/games/clapback/demo.json`, which holds a few written answers for each of 18 prompts, and a demo room only deals those prompts.
 
 `npm test` plays full games over real sockets with fake players and checks scoring, timers, reconnects and the room rules.
 

@@ -1,6 +1,8 @@
 'use strict';
 
 const { DECKS, deckById } = require('./decks');
+// Prompts the self-playing demo can answer sensibly: prompt -> written answers.
+const DEMO = require('../../public/games/clapback/demo.json');
 
 // Prompts already drawn, per deck, shared by every room on this server, so a
 // new room or a rematch keeps getting prompts nobody has seen recently.
@@ -79,6 +81,15 @@ class Clapback {
     // Each deck keeps its own "already seen" list.
     const d = deckById(ctx.settings && ctx.settings.deck);
     this.deck = { pool: d.POOL, final: d.FINAL, used: `${d.id}:pool`, usedFinal: `${d.id}:final` };
+    // The demo's fake phones can only answer prompts that have answers written
+    // for them, so a demo room deals just those. It keeps its own "seen" list.
+    if (ctx.settings && ctx.settings.demo) {
+      const pool = d.POOL.filter((p) => DEMO[p]);
+      const final = d.FINAL.filter((p) => DEMO[p]);
+      if (pool.length >= this.players.length * 2 && final.length) {
+        this.deck = { pool, final, used: `demo:${d.id}:pool`, usedFinal: `demo:${d.id}:final` };
+      }
+    }
     this.mem = SEEN;
     for (const k of [this.deck.used, this.deck.usedFinal]) this.mem[k] = this.mem[k] || [];
     this.over = false;

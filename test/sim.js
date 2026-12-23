@@ -123,6 +123,34 @@ async function main() {
   ok('helpers');
 
   {
+    // The demo's fake phones need an answer written for every prompt they get.
+    const demo = require('../public/games/clapback/demo.json');
+    const { DECKS } = require('../games/clapback/decks');
+    const nsfw = DECKS.find((d) => d.id === 'nsfw');
+    for (const [prompt, answers] of Object.entries(demo)) {
+      assert(nsfw.POOL.includes(prompt) || nsfw.FINAL.includes(prompt), `demo prompt is not in the deck: ${prompt}`);
+      assert(answers.length >= 4 && new Set(answers).size === answers.length, `demo answers repeat or run short: ${prompt}`);
+      assert(answers.every((x) => x.length <= 70), `demo answer too long: ${prompt}`);
+    }
+    const players = ['a', 'b', 'c', 'd'].map((id) => ({ id, name: id, color: '#fff' }));
+    const g = new Clapback({ players, sync() {}, connected: () => true, memory: {}, timescale: 0, settings: { deck: 'nsfw', demo: true } });
+    const dealt = [];
+    for (const r of [1, 2]) {
+      g.round = r;
+      g.beginWrite();
+      dealt.push(...g.matchups.map((m) => m.prompt));
+    }
+    g.round = 3;
+    g.beginWrite();
+    g.destroy();
+    assert.strictEqual(new Set(dealt).size, 8, 'two demo rounds share no prompt');
+    assert([...dealt, g.final.prompt].every((x) => demo[x]), 'a demo room only deals prompts with written answers');
+    const plain = new Clapback({ players, sync() {}, connected: () => true, memory: {}, timescale: 0, settings: { deck: 'nsfw' } });
+    assert.strictEqual(plain.deck.pool.length, nsfw.POOL.length, 'a normal room keeps the whole deck');
+    ok('demo prompts all have written answers');
+  }
+
+  {
     const players = ['a', 'b', 'c', 'd', 'e'].map((id) => ({ id, name: id, color: '#fff' }));
     const g = new Clapback({ players, sync() {}, connected: () => true, memory: {}, timescale: 0 });
     const score = (round, votes, answers = ['x', 'y']) => {

@@ -60,6 +60,7 @@ const net = connect({
       if (!info || info.code !== m.code) stage.dataset.key = '';
       info = m;
       if (!demo) localStorage.setItem(KEY, JSON.stringify({ code: m.code, hostKey: m.hostKey }));
+      else net.send({ t: 'set', demo: true }); // deal prompts the fake phones have answers for
       render();
     } else if (m.t === 'error' && m.code === 'noroom') {
       if (!demo) localStorage.removeItem(KEY);

@@ -13,6 +13,13 @@ const LINES = [
   'a Tinder date with a cop', 'premature applause', 'one really sad orgy', 'my last two brain cells', 'a horny goose',
 ];
 
+// Answers written for the prompts a demo room deals. Each fake phone takes a
+// different one, so two phones never give the same answer to one prompt.
+const written = fetch('/games/clapback/demo.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+const params = new URLSearchParams(location.search);
+const seat = Number((params.get('slot') || '').replace(/\D/g, '')) || 0;
+const shift = [...(params.get('code') || '')].reduce((n, ch) => n + ch.charCodeAt(0), 0);
+
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const rand = (a, b) => a + Math.random() * (b - a);
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
@@ -26,9 +33,16 @@ export async function autopilot(root) {
     const send = root.querySelector('[data-send]');
     if (input && send && !input.value) {
       await sleep(rand(1200, 3200));
-      let line = pick(LINES);
-      for (let i = 0; i < 6 && used.has(line); i++) line = pick(LINES);
-      used.add(line);
+      const prompt = root.querySelector('.p-prompt')?.textContent || '';
+      const fits = (await written)[prompt];
+      let line;
+      if (fits && fits.length) line = fits[(seat + shift) % fits.length];
+      else {
+        // No answer written for this prompt: fall back to a stock line.
+        line = pick(LINES);
+        for (let i = 0; i < 6 && used.has(line); i++) line = pick(LINES);
+        used.add(line);
+      }
       for (const ch of line) {
         if (!input.isConnected) break;
         input.value += ch;
