@@ -1,7 +1,7 @@
 import { h, chip, clock, startTicker, syncList, toast, fit } from '/js/ui.js';
 import { connect } from '/js/net.js';
 import { sfx, unlock, setMuted, isMuted, setMusic, isMusicOn } from '/js/sfx.js';
-import { setVoice, voiceOn, hush } from '/js/voice.js';
+import { setVoice, voiceOn, hush, setScreams, screamsOn } from '/js/voice.js';
 import { HOST as GAMES } from '/games/registry.js';
 import { kick, burst, ring, at, pressy, INK } from '/js/juice.js';
 
@@ -35,12 +35,13 @@ const btnNew = h('button', { class: 'ctl', onclick: () => newRoom() }, 'New room
 const btnSound = h('button', { class: 'ctl', title: 'M', onclick: () => toggleSound() }, 'Sound on');
 const btnMusic = h('button', { class: 'ctl', onclick: () => toggleMusic() }, 'Music on');
 const btnVoice = h('button', { class: 'ctl', onclick: () => toggleVoice() }, 'Voice on');
+const btnScream = h('button', { class: 'ctl', title: 'The announcer screams now and then', onclick: () => toggleScreams() }, screamsOn() ? 'Screams on' : 'Screams off');
 const btnFull = h('button', { class: 'ctl', title: 'F', onclick: () => fullscreen() }, 'Fullscreen');
 
 app.append(
   h('header', { class: 'top' }, h('div', { class: 'logo display' }, 'Bad', h('b', null, 'Takes')), topJoin),
   stage,
-  h('footer', { class: 'ctls' }, btnSkip, btnEnd, btnNew, btnSound, btnMusic, btnVoice, btnFull),
+  h('footer', { class: 'ctls' }, btnSkip, btnEnd, btnNew, btnSound, btnMusic, btnVoice, btnScream, btnFull),
   h('div', { class: 'offline-flag' }, 'Reconnecting'),
 );
 
@@ -135,6 +136,11 @@ function toggleMusic() {
 function toggleVoice() {
   setVoice(!voiceOn());
   btnVoice.textContent = voiceOn() ? 'Voice on' : 'Voice off';
+}
+
+function toggleScreams() {
+  setScreams(!screamsOn());
+  btnScream.textContent = screamsOn() ? 'Screams on' : 'Screams off';
 }
 
 function fullscreen() {

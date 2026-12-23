@@ -109,7 +109,23 @@ function sayRobot(text, { rate = 1.04, pitch = 0.9 } = {}) {
   });
 }
 
+// The host can turn the announcer's screams off. The choice is remembered on
+// this screen. A line counts as a scream when it holds a long run of A's.
+const SCREAM = /A{5,}/;
+const SCREAM_KEY = 'badtakes.screams';
+let screams = true;
+try { screams = localStorage.getItem(SCREAM_KEY) !== 'off'; } catch {}
+export const screamsOn = () => screams;
+export function setScreams(v) {
+  screams = v;
+  try { localStorage.setItem(SCREAM_KEY, v ? 'on' : 'off'); } catch {}
+}
+
 export function pick(list, vars = {}) {
+  if (!screams) {
+    const calm = list.filter((s) => !SCREAM.test(s));
+    if (calm.length) list = calm;
+  }
   const s = list[Math.floor(Math.random() * list.length)];
   return s.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
 }

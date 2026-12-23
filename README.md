@@ -17,7 +17,7 @@ Phones have to be on the same Wi-Fi as the laptop. Campus networks like eduroam 
 
 Big screen keys are Space to start or skip ahead, M to mute, F for fullscreen. Space does not cut the typing phase short. Use the Skip button for that.
 
-The big screen plays a synthesized funk loop and an announcer that reads the prompts and its own lines aloud. Player answers and names are never read. The announcer voice is recorded once with ElevenLabs: put `ELEVENLABS_API_KEY` in the project's env file and run `npm run voice`, which saves every line to `public/voice/` so a game night makes no API calls. Rerun it after adding prompts. Anything without a recording uses the browser's built-in speech. Music and voice have their own buttons in the corner. Browsers stay silent until someone clicks or presses a key on the big screen once.
+The big screen plays a synthesized funk loop and an announcer that reads the prompts and its own lines aloud. Player answers and names are never read. The announcer screams now and then. The Screams button on the big screen turns that off, and the screen remembers the choice. The announcer voice is recorded once with ElevenLabs: put `ELEVENLABS_API_KEY` in the project's env file and run `npm run voice`, which saves every line to `public/voice/` so a game night makes no API calls. Rerun it after adding prompts. Anything without a recording uses the browser's built-in speech. Music and voice have their own buttons in the corner. Browsers stay silent until someone clicks or presses a key on the big screen once.
 
 ## Games
 
