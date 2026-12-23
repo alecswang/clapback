@@ -2,7 +2,9 @@
 
 A free party game for one shared screen. The laptop or TV shows the game and everyone plays from a phone browser. Nobody installs anything or makes an account.
 
-## Play
+Play it at https://clapback.onrender.com. Open https://clapback.onrender.com/host on the big screen, or watch a game play itself at https://clapback.onrender.com/demo.
+
+## Play at home
 
 ```
 npm install
@@ -25,11 +27,17 @@ Points follow the vote share. A win adds a bonus. Taking every vote, with at lea
 
 Prompts come from one of four decks, picked with the chips on the big-screen lobby: NSFW (adults only, the default), Classic (clean), Online (phones, group chats, dating apps) and Unhinged (weird what-ifs). Each holds about 150 head-to-head prompts and 30 last-round prompts in `games/clapback/decks/`. The server remembers which prompts it has dealt from each deck, so repeat games stay fresh. Add your own inside jokes to any deck, then rerun `npm run voice`.
 
-A narrated how-to plays before round one. Space, the Skip button, or the first player's phone skips it. Every player gets a different character from a cast of sixteen flat party objects, printed with their color as an offset shadow. `public/guys.html` shows the whole cast.
+A narrated how-to plays before round one. Space, the Skip button, or the first player's phone skips it. Every player gets a different character from a cast of sixteen flat party objects, printed with their color as an offset shadow. Tap your character on your phone and it hops on the big screen. `public/guys.html` shows the whole cast.
 
 ## Host it online
 
-`render.yaml` sets Clapback up as a free Render web service. On render.com choose New, then Blueprint, and pick this repo. Every push redeploys it. The free plan sleeps after 15 idle minutes, so point a free uptime checker such as UptimeRobot at `https://<your-app>.onrender.com/healthz` every 10 minutes to keep it awake.
+The live copy is a free Render web service set up by `render.yaml`. Every push to `main` redeploys it. To run your own, choose New, then Blueprint on render.com and pick your fork.
+
+The free plan sleeps after 15 idle minutes and takes about a minute to wake. `.github/workflows/keep-awake.yml` pings `/healthz` every 10 minutes to stop that. Change the address in it if you host your own copy.
+
+The server opens at most 1,000 rooms at once. Set `MAX_ROOMS` to change that.
+
+The pages count visits with GoatCounter. It sets no cookies and collects no personal data. Games played over a home network are not counted.
 
 ## Test alone
 
@@ -41,4 +49,4 @@ Open `http://localhost:3030/demo` to watch a full game play itself. The page sho
 
 ## Add a game
 
-A game is two folders. `games/<id>/index.js` holds the rules and runs on the server. `public/games/<id>/` holds `host.js` for the big screen and `play.js` for phones. Register the game in `games/index.js` and `public/games/registry.js`. The lobby, room codes, reconnects, timers and player chips are already shared. `games/clapback` is the reference.
+A game is two folders. `games/<id>/index.js` holds the rules and runs on the server. `public/games/<id>/` holds `host.js` for the big screen and `play.js` for phones. Register the game in `games/index.js` and `public/games/registry.js`. The lobby, room codes, reconnects, timers and player chips are already shared. So is the game feel in `public/js/juice.js`: springs for anything that gets hit, paper bursts, rings, confetti and numbers that roll up. `games/clapback` is the reference.
