@@ -2,6 +2,10 @@
 // line is fixed text that `npm run voice` can record once ahead of time.
 // Names are on the screen anyway.
 
+// The three lines with a scream in them share one recording of it, the best
+// take, spliced in with ffmpeg and kept at scripts/scream.mp3. `npm run voice`
+// leaves them alone as long as their files exist. Reword one and it gets a
+// fresh, different scream, so splice the good one back in.
 export const LINES = {
   // The how-to, read in order, one line per slide.
   howto: [
@@ -25,7 +29,7 @@ export const LINES = {
     [
       'Last round. One prompt, everybody answers. Nowhere to hide, nobody to blame.',
       'The Free-For-All. Everybody answers the same thing. This is where friendships end.',
-      'The Free-For-All. AAAAAAAAAAAH! Sorry. I get excited. One prompt, everybody answers.',
+      'The Free-For-All. AAAAAAAAAAAH! Sorry.',
     ],
   ],
   write: [
@@ -41,7 +45,7 @@ export const LINES = {
     'Hot take! Every single vote. That is not a win, that is a crime scene.',
     'Hot take! Loser, take your phone and go stand in the corner.',
     'Hot take! Somebody just got ended in front of everyone.',
-    'AAAAAAAAAAAAAAH! Hot take! Every. Single. Vote. AAAAAAAAH!',
+    'AAAAAAAAAAAAAAH! Hot take! Every. Single. Vote.',
   ],
   win: [
     'The room has spoken, and it chose violence.',
