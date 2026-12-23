@@ -382,7 +382,7 @@ export function buzz(pattern) {
 
 // Every button squashes under the finger and springs back when let go.
 export function pressy(onPress) {
-  const hit = (e) => (e.target instanceof Element ? e.target.closest('button') : null);
+  const hit = (e) => (e.target instanceof Element ? e.target.closest('button, a.btn') : null);
   addEventListener('pointerdown', (e) => {
     const b = hit(e);
     if (!b || b.disabled) return;

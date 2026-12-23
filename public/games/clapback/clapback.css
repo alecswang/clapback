@@ -328,4 +328,4 @@ body.in-game .cb-answer.blank .cb-answer-text { color: var(--mute); }
 .cb-ht-rounds { display: flex; gap: 1.4rem; }
 .cb-ht-rounds b { display: grid; place-items: center; width: 8rem; height: 8rem; border-radius: 50%; background: var(--paper); color: var(--ink); font-size: 3.6rem; }
 .cb-ht-rounds b:nth-child(2) { background: var(--yellow); }
-.cb-ht-rounds b:nth-child(3) { background: var(--red); color: var(--paper); font-size: 3rem; }
+.cb-ht-rounds b:nth-child(3) { background: var(--red); color: var(--paper); }

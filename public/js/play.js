@@ -132,9 +132,11 @@ function showForm() {
     h('label', { class: 'eyebrow', htmlFor: 'f-code' }, 'Room code'), code,
     h('label', { class: 'eyebrow', htmlFor: 'f-name' }, 'Name'), name,
     err, btn,
-    !urlCode && h('div', { class: 'p-links' },
-      h('a', { href: '/host' }, 'Start a game on a big screen'),
-      h('a', { href: '/demo' }, 'Watch a demo')));
+    // Whoever runs the game needs the big screen, and nobody guesses /host.
+    !urlCode && h('div', { class: 'p-hosting' },
+      h('a', { class: 'btn btn-ghost', href: '/host' }, "I'm hosting"),
+      h('p', { class: 'p-hint' }, 'Opens the big screen. Use a laptop or a TV.'),
+      h('a', { class: 'p-demo', href: '/demo' }, 'Watch a demo first')));
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const c = code.value.trim();

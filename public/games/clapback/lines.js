@@ -9,8 +9,8 @@ export const LINES = {
     'The game deals you two random prompts on your phone. Write the funniest answer you can. Or the filthiest. Ideally both.',
     'One other player gets the same prompt. Everybody else votes for the answer they like better.',
     'Points go by share of the vote. Take every single vote, and that is a Clapback.',
-    'Round two counts double. In the last round, everybody answers the same prompt.',
-    'You cannot vote for yourself. I will know. Phones out.',
+    'Round two counts double. The last round counts triple, and everybody answers the same prompt.',
+    'You cannot vote for yourself. I will know. Now grab your phone.',
   ],
   intro: [
     null,
@@ -25,13 +25,15 @@ export const LINES = {
     [
       'Last round. One prompt, everybody answers. Nowhere to hide, nobody to blame.',
       'The Pile-On. Everybody answers the same thing. This is where friendships end.',
+      'The Pile-On. AAAAAAAAAAAH! Sorry. I get excited. One prompt, everybody answers.',
     ],
   ],
   write: [
-    'Phones out. Be filthy. Be fast.',
+    'Grab your phone. Be filthy. Be fast.',
     'Start typing. Think of the worst thing you can. Now type something worse.',
     'Ninety seconds. Your HR department is not here. Go.',
     'Type something your future employer will never see.',
+    'Start typing. AAAAAAAAAAAH! Sorry. There was a spider. Start typing.',
   ],
   pileOn: ['Everybody answers this one.'],
   or: ['Or.', 'Versus.', 'Or, God help us.', 'Or, somehow.'],
@@ -39,6 +41,7 @@ export const LINES = {
     'Clapback! Every single vote. That is not a win, that is a crime scene.',
     'Clapback! Loser, take your phone and go stand in the corner.',
     'Clapback! Somebody just got ended in front of everyone.',
+    'AAAAAAAAAAAAAAH! Clapback! Every. Single. Vote. AAAAAAAAH!',
   ],
   win: [
     'The room has spoken, and it chose violence.',

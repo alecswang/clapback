@@ -31,7 +31,7 @@ const ROUND_BLURBS = [
   '',
   'Two prompts each. Be funnier than the other person.',
   'Same deal. Every point counts double.',
-  'One prompt. Everybody answers. Everybody votes.',
+  'One prompt. Everybody answers. Triple points.',
 ];
 
 function shuffle(arr) {
