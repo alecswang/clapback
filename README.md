@@ -23,7 +23,7 @@ The big screen plays a synthesized funk loop and an announcer that reads the pro
 
 **Bad Takes** takes 3 to 10 players and about 15 minutes. Each player gets two prompts and answers them in secret. Every prompt went to two players, so the room sees both answers side by side and votes. Round two is worth double. In the last round, the Free-For-All, everyone answers the same prompt and everyone votes, for triple.
 
-Points follow the vote share. A win adds a bonus. Taking every vote, with at least two voters, adds a bigger one and slams a HOT TAKE banner across the screen. The same rule applies in the last round. A blank answer hands the other player the points. Two identical answers score nothing.
+Points follow the vote share. A win adds a bonus. Taking every vote, with at least two voters, adds a bigger one and slams a BAD TAKE banner across the screen. The same rule applies in the last round. A blank answer hands the other player the points. Two identical answers score nothing.
 
 Prompts come from one of four decks, picked with the chips on the big-screen lobby: NSFW (adults only, the default), Classic (clean), Online (phones, group chats, dating apps) and Unhinged (weird what-ifs). Each holds about 150 head-to-head prompts and 30 last-round prompts in `games/clapback/decks/`. The server remembers which prompts it has dealt from each deck, so repeat games stay fresh. Add your own inside jokes to any deck, then rerun `npm run voice`.
 
