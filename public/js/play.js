@@ -1,6 +1,7 @@
 import { h, chip, avatar, clock, startTicker, toast, fmt } from '/js/ui.js';
 import { connect } from '/js/net.js';
 import { PLAY as GAMES } from '/games/registry.js';
+import { kick, burst, ring, at, buzz, pressy, INK } from '/js/juice.js';
 
 const params = new URLSearchParams(location.search);
 // ?slot=2 gives a second identity in the same browser. Handy for testing alone.
@@ -92,6 +93,19 @@ const api = {
 startTicker();
 if (auto) import('/js/autopilot.js').then((m) => m.autopilot(main));
 
+pressy(() => buzz(8));
+
+// Tap your character and it hops, here and on the big screen.
+app.addEventListener('click', (e) => {
+  const guy = e.target instanceof Element ? e.target.closest('.p-guy, .p-top .chip') : null;
+  if (!guy || !joined) return;
+  kick(guy, { y: -11, r: (Math.random() - 0.5) * 140, q: -1.4 });
+  const [x, y] = at(guy);
+  burst(x, y, { n: 5, speed: 9, colors: [state && state.you ? state.you.color : INK.yellow, INK.paper], size: 0.4, life: 0.45 });
+  buzz(10);
+  net.send({ t: 'poke' });
+});
+
 // ---- join form ------------------------------------------------------------
 
 function showForm() {
@@ -113,9 +127,14 @@ function showForm() {
   });
   const form = h('form', { class: 'p-form' },
     h('div', { class: 'p-logo display' }, 'Clap', h('b', null, 'back')),
+    // Someone who scanned the QR code already knows what this is.
+    !urlCode && h('p', { class: 'p-pitch' }, 'A party game for one big screen. Everyone plays from a phone.'),
     h('label', { class: 'eyebrow', htmlFor: 'f-code' }, 'Room code'), code,
     h('label', { class: 'eyebrow', htmlFor: 'f-name' }, 'Name'), name,
-    err, btn);
+    err, btn,
+    !urlCode && h('div', { class: 'p-links' },
+      h('a', { href: '/host' }, 'Start a game on a big screen'),
+      h('a', { href: '/demo' }, 'Watch a demo')));
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const c = code.value.trim();
@@ -168,7 +187,7 @@ function render() {
   setMain(`lobby:${you.vip}:${need > 0 ? need : 0}:${vip ? vip.id : ''}`, () =>
     wait(
       'You are in.',
-      'This is you.',
+      'This is you. Tap to say hi.',
       avatar(you, 'p-guy'),
       you.vip && h('button', { class: 'btn', disabled: need > 0, onclick: () => net.send({ t: 'start', gameId: state.gameId }) },
         need > 0 ? `Need ${need} more` : `Start ${meta.name}`),
@@ -176,9 +195,22 @@ function render() {
     ));
 }
 
+let seated = false;
 function setMain(key, build) {
   if (main.dataset.key === key) return;
   main.dataset.key = key;
   main.className = 'p-main';
   main.replaceChildren(build());
+  // First time in the room: your character lands with a little fanfare.
+  const guy = main.querySelector('.p-guy');
+  if (guy && !seated) {
+    seated = true;
+    setTimeout(() => {
+      if (!guy.isConnected) return;
+      const [x, y] = at(guy);
+      burst(x, y, { n: 16, speed: 18, colors: [state.you.color, INK.yellow, INK.paper] });
+      ring(x, y, { color: state.you.color, radius: 6 });
+      buzz(25);
+    }, 420);
+  }
 }

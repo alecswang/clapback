@@ -110,7 +110,7 @@ export function startTicker(onSecond) {
       if (num && num.textContent !== String(secs)) {
         const first = num.textContent === '';
         num.textContent = String(secs);
-        if (onSecond && !first) onSecond(secs, total);
+        if (onSecond && !first) onSecond(secs, total, num);
       }
       const bar = el.querySelector('[data-bar]');
       if (bar && total) bar.style.transform = `scaleX(${Math.min(1, left / total)})`;

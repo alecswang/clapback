@@ -125,6 +125,9 @@ h1, p { margin: 0; }
 .chip:nth-child(3n+1) .avatar svg { animation-delay: -0.9s; }
 .chip:nth-child(3n+2) .avatar svg { animation-delay: -1.7s; }
 @keyframes guy-bob { 0%, 100% { rotate: -4deg; } 50% { rotate: 4deg; translate: 0 -0.06em; } }
+/* A character that just won something dances. */
+.avatar.party svg { transform-origin: 50% 90%; animation: guy-dance 0.32s ease-in-out infinite alternate; }
+@keyframes guy-dance { from { rotate: -9deg; translate: 0 0; } to { rotate: 9deg; translate: 0 -0.12em; } }
 
 .btn {
   display: inline-block;

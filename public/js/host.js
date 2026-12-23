@@ -3,6 +3,7 @@ import { connect } from '/js/net.js';
 import { sfx, unlock, setMuted, isMuted, setMusic, isMusicOn } from '/js/sfx.js';
 import { setVoice, voiceOn, hush } from '/js/voice.js';
 import { HOST as GAMES } from '/games/registry.js';
+import { kick, burst, ring, at, pressy, INK } from '/js/juice.js';
 
 const KEY = 'loudroom.host';
 // ?demo makes a throwaway room that never touches the saved one.
@@ -62,6 +63,8 @@ const net = connect({
     } else if (m.t === 'error' && m.code === 'noroom') {
       if (!demo) localStorage.removeItem(KEY);
       net.send({ t: 'host:create' });
+    } else if (m.t === 'error') {
+      toast(m.msg);
     } else if (m.t === 'state') {
       clock.sync(m.now);
       state = m;
@@ -71,6 +74,8 @@ const net = connect({
       render();
     } else if (m.t === 'toast') {
       toast(m.msg);
+    } else if (m.t === 'poke') {
+      hop(m.pid);
     } else if (m.t === 'bye') {
       net.stop();
       stage.dataset.key = 'bye';
@@ -168,9 +173,42 @@ window.addEventListener('keydown', (e) => {
 document.addEventListener('visibilitychange', () => { if (!document.hidden) keepAwake(); });
 window.addEventListener('resize', () => fit(stage));
 
-startTicker((secs, total) => {
-  if (secs > 0 && secs <= 5 && total > 8000) sfx.tick();
+// The last five seconds thump.
+startTicker((secs, total, num) => {
+  if (secs > 0 && secs <= 5 && total > 8000) {
+    sfx.tick();
+    kick(num, { s: 3.2 });
+  }
 });
+
+pressy(() => sfx.press());
+
+// A player tapped their character on their phone. It hops wherever it is on
+// the big screen and makes its own little noise.
+function hop(pid) {
+  const p = state && state.players.find((x) => x.id === pid);
+  if (!p) return;
+  let any = false;
+  for (const el of document.querySelectorAll('.chip[data-key]')) {
+    if (el.dataset.key !== pid) continue;
+    any = true;
+    kick(el, { y: -14, r: (Math.random() - 0.5) * 160, q: -1.2 });
+    const [x, y] = at(el, 0.2, 0.3);
+    burst(x, y, { n: 5, speed: 9, colors: [p.color, INK.ink, INK.yellow], size: 0.35, life: 0.45 });
+  }
+  if (any) sfx.boop(Number.isInteger(p.guy) ? p.guy : 0);
+}
+
+// A new player's chip gets slapped onto the roster. The others feel it.
+function welcome(el, p) {
+  setTimeout(() => {
+    if (!el.isConnected) return;
+    const [x, y] = at(el);
+    burst(x, y, { n: 12, speed: 16, colors: [p.color, INK.yellow, INK.ink] });
+    ring(x, y, { color: p.color, radius: 5 });
+    for (const other of el.parentElement.children) if (other !== el) kick(other, { y: -5 - Math.random() * 4 });
+  }, 240);
+}
 
 // ---- render ---------------------------------------------------------------
 
@@ -196,8 +234,12 @@ function render() {
   GAMES[state.game.id].render(stage, state, api);
 }
 
+let rosterLive = false; // false while the lobby is being put back up, so old players do not re-enter
+let wasNeed = 0;
+
 function renderLobby() {
   if (stage.dataset.key !== 'lobby') {
+    rosterLive = false;
     stage.dataset.key = 'lobby';
     stage.className = 'stage lobby';
     stage.replaceChildren(
@@ -231,6 +273,7 @@ function renderLobby() {
     (p) => {
       const el = chip(p, 'roster-chip');
       el.append(h('button', { class: 'chip-x', title: 'Remove', onclick: () => net.send({ t: 'kick', pid: p.id }) }, '×'));
+      if (rosterLive) welcome(el, p);
       return el;
     },
     (el, p) => {
@@ -262,5 +305,13 @@ function renderLobby() {
         }, d.name))),
       deck && h('p', { class: 'deck-blurb' }, deck.blurb),
     );
+    // Enough players just showed up. The start button says so.
+    if (rosterLive && need <= 0 && wasNeed > 0) {
+      const btn = card.querySelector('.btn-start');
+      kick(btn, { s: 4, r: -30 });
+      ring(...at(btn), { color: INK.yellow, radius: 9 });
+    }
   }
+  wasNeed = need;
+  rosterLive = true;
 }

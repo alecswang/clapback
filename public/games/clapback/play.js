@@ -1,4 +1,5 @@
 import { h, timerEl, fmt } from '/js/ui.js';
+import { kick, burst, ring, countUp, confetti, buzz, at, INK } from '/js/juice.js';
 
 function keyOf(g) {
   switch (g.phase) {
@@ -26,8 +27,38 @@ export function render(root, state, api) {
   root.dataset.key = key;
   root.className = `p-main cbp cbp-${g.phase}`;
   root.replaceChildren(build(g, state, api));
-  const tapped = navigator.userActivation ? navigator.userActivation.hasBeenActive : true;
-  if (tapped && navigator.vibrate && (g.phase === 'write' || g.phase === 'vote' || g.phase === 'fvote')) navigator.vibrate(40);
+  if (g.phase === 'write' || g.phase === 'vote' || g.phase === 'fvote') buzz(40);
+  react(root, g);
+}
+
+// What the phone does the moment a screen shows up.
+function react(root, g) {
+  const big = root.querySelector('.p-big');
+  if ((g.phase === 'reveal' || g.phase === 'freveal') && g.mine && big) {
+    const pts = g.mine.points;
+    countUp(big, 0, pts, {
+      dur: 700,
+      fmt: (n) => `+${fmt(n)}`,
+      onDone: () => {
+        if (pts <= 0) return;
+        const [x, y] = at(big);
+        burst(x, y, { n: 18, speed: 20, colors: [INK.yellow, INK.red, INK.blue] });
+        ring(x, y, { color: INK.yellow, radius: 7 });
+      },
+    });
+    if (g.mine.tag) {
+      buzz([30, 50, 30, 50, 140]);
+      setTimeout(() => confetti({ n: 50, rain: 1500 }), 350);
+    } else if (pts > 0) buzz(30);
+  } else if (g.phase === 'over' && g.rank === 1) {
+    buzz([40, 60, 40, 60, 160]);
+    setTimeout(() => confetti(), 300);
+  }
+}
+
+// A little stamp for "that went through".
+function sent(title) {
+  return h('div', { class: 'p-wait' }, h('h1', { class: 'display p-stamp' }, title));
 }
 
 function wait(title, sub, ...extra) {
@@ -52,7 +83,7 @@ function build(g, state, api) {
 
 function write(g, api) {
   const next = g.prompts.find((p) => !p.done);
-  if (!next) return wait('Locked in.');
+  if (!next) return sent('Locked in.');
   const input = h('textarea', {
     class: 'p-input', id: 'f-answer', name: 'answer', rows: 3, maxLength: g.max, placeholder: 'Type something funny',
     autocomplete: 'off', autocapitalize: 'sentences', enterKeyHint: 'send', 'aria-label': 'Your answer',
@@ -64,7 +95,12 @@ function write(g, api) {
     const text = input.value.trim();
     if (!text) return;
     btn.disabled = true;
-    if (!api.game({ a: 'answer', mid: next.mid, text })) btn.disabled = false;
+    if (!api.game({ a: 'answer', mid: next.mid, text })) {
+      btn.disabled = false;
+      return;
+    }
+    burst(...at(btn), { n: 14, speed: 18, colors: [INK.yellow, INK.red, INK.paper] });
+    buzz(18);
   };
   input.addEventListener('input', () => {
     const left = g.max - input.value.length;
@@ -90,12 +126,18 @@ function write(g, api) {
 function vote(g, api) {
   const m = g.matchup;
   if (g.mySide >= 0) return wait('Yours is up.');
-  if (g.choice !== null) return wait('Vote in.');
+  if (g.choice !== null) return sent('Vote in.');
   const btns = m.answers.map((text, i) =>
     h('button', { class: `btn p-choice c${i}` }, text));
   btns.forEach((b, i) => b.addEventListener('click', () => {
     btns.forEach((x) => { x.disabled = true; });
-    if (!api.game({ a: 'vote', mid: m.id, choice: i })) btns.forEach((x) => { x.disabled = false; });
+    if (!api.game({ a: 'vote', mid: m.id, choice: i })) {
+      btns.forEach((x) => { x.disabled = false; });
+      return;
+    }
+    kick(b, { s: 2.2 });
+    burst(...at(b), { n: 12, speed: 16, colors: [i ? INK.blue : INK.red, INK.yellow, INK.paper] });
+    buzz(18);
   }));
   return h('div', { class: 'p-stack' },
     timerEl(g),
@@ -115,7 +157,7 @@ function standing(g) {
 }
 
 function finalVote(g, api) {
-  if (g.voted) return wait('Votes in.');
+  if (g.voted) return sent('Votes in.');
   const f = g.final;
   const picked = new Set();
   const btn = h('button', { class: 'btn', disabled: true, 'data-lock': '', 'data-picks': f.picks }, 'Lock it in');
@@ -142,10 +184,16 @@ function finalVote(g, api) {
       picked.add(i);
     }
     paint();
+    if (picked.has(i)) kick(b, { q: 1.4, r: 20 });
   }));
   btn.addEventListener('click', () => {
     btn.disabled = true;
-    if (!api.game({ a: 'fvote', picks: [...picked] })) btn.disabled = false;
+    if (!api.game({ a: 'fvote', picks: [...picked] })) {
+      btn.disabled = false;
+      return;
+    }
+    burst(...at(btn), { n: 14, speed: 18, colors: [INK.yellow, INK.red, INK.paper] });
+    buzz(18);
   });
   return h('div', { class: 'p-stack' },
     timerEl(g),

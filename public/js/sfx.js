@@ -109,18 +109,34 @@ function hiss(at, dur, { gain = 0.05, type = 'highpass', freq = 6000, q = 0.7, d
   src.stop(t + dur + 0.02);
 }
 
+// A little random detune, so a sound that plays ten times never plays the same twice.
+const j = (cents = 35) => 2 ** (((Math.random() - 0.5) * 2 * cents) / 1200);
+const semis = (n) => 2 ** (n / 12);
+
 export const sfx = {
-  join() { tone(520, 0, 0.09); tone(780, 0.08, 0.14); },
+  join() { const k = j(); tone(520 * k, 0, 0.09); tone(780 * k, 0.08, 0.14); },
   leave() { tone(400, 0, 0.16, { to: 220 }); },
   tick() { tone(880, 0, 0.05, { type: 'triangle', gain: 0.08 }); },
   go() { tone(330, 0, 0.1); tone(440, 0.1, 0.1); tone(660, 0.2, 0.2); },
-  whoosh() { hiss(0, 0.35, { type: 'bandpass', freq: 1200, q: 0.6, gain: 0.12 }); tone(180, 0, 0.28, { type: 'sawtooth', gain: 0.03, to: 720 }); },
+  whoosh() { hiss(0, 0.35, { type: 'bandpass', freq: 1200 * j(120), q: 0.6, gain: 0.12 }); tone(180 * j(), 0, 0.28, { type: 'sawtooth', gain: 0.03, to: 720 }); },
   // Card lands. A short rubbery boing.
-  pop() { tone(260, 0, 0.16, { type: 'sine', gain: 0.16, to: 620 }); },
-  // A voter tag drops onto an answer.
-  drop(n = 0) { tone(700 + n * 60, 0, 0.07, { type: 'triangle', gain: 0.07 }); },
+  pop() { const k = j(60); tone(260 * k, 0, 0.16, { type: 'sine', gain: 0.16, to: 620 * k }); },
+  // Something with weight hits the table.
+  thud() { const k = j(80); tone(150 * k, 0, 0.18, { type: 'sine', gain: 0.3, to: 48 }); hiss(0, 0.09, { type: 'lowpass', freq: 700, gain: 0.16 }); },
+  // A voter tag lands on an answer. Each one a step higher than the last.
+  drop(n = 0) { tone(700 * semis(n * 1.5) * j(15), 0, 0.07, { type: 'triangle', gain: 0.07 }); hiss(0, 0.03, { freq: 5000, gain: 0.03 }); },
+  // A player finished writing. Climbs as the room fills in.
+  done(n = 0) { const f = 520 * semis(n * 2) * j(12); tone(f, 0, 0.07, { type: 'triangle', gain: 0.08 }); tone(f * 1.5, 0.07, 0.12, { type: 'triangle', gain: 0.08 }); },
+  // A score rolling up. p runs 0 to 1 and the pitch climbs with it.
+  count(p = 0) { tone((480 + 620 * p) * j(10), 0, 0.035, { type: 'square', gain: 0.03 }); },
+  // Rows trading places on the scoreboard.
+  swap() { tone(300 * j(), 0, 0.13, { type: 'sine', gain: 0.12, to: 900 }); hiss(0, 0.12, { type: 'bandpass', freq: 2400, q: 0.8, gain: 0.05 }); },
+  // A player poked their character. Every character has its own note.
+  boop(n = 0) { const f = 420 * semis((n % 8) * 2) * j(25); tone(f, 0, 0.11, { type: 'sine', gain: 0.14, to: f * 1.6 }); },
+  // A button on the big screen.
+  press() { tone(900 * j(50), 0, 0.04, { type: 'triangle', gain: 0.05, to: 520 }); },
   reveal() { tone(660, 0, 0.12, { type: 'triangle', gain: 0.09 }); tone(990, 0.12, 0.25, { type: 'triangle', gain: 0.09 }); },
-  stamp() { tone(140, 0, 0.22, { type: 'sawtooth', gain: 0.1, to: 60 }); hiss(0, 0.12, { type: 'lowpass', freq: 900, gain: 0.2 }); },
+  stamp() { tone(140 * j(60), 0, 0.22, { type: 'sawtooth', gain: 0.1, to: 60 }); hiss(0, 0.12, { type: 'lowpass', freq: 900, gain: 0.2 }); },
   // The big one. Only for a clean sweep.
   slam() {
     tone(110, 0, 0.6, { type: 'sine', gain: 0.4, to: 38 });

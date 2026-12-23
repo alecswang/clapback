@@ -45,6 +45,7 @@ class Host {
     this.opts = { autoskip: true, ...opts };
     this.states = [];
     this.toasts = [];
+    this.pokes = [];
     this.skipped = new Set();
   }
 
@@ -64,6 +65,7 @@ class Host {
     if (m.t === 'hosted') this.info = m;
     else if (m.t === 'error') this.error = m;
     else if (m.t === 'toast') this.toasts.push(m.msg);
+    else if (m.t === 'poke') this.pokes.push(m.pid);
     else if (m.t === 'state') {
       this.state = m;
       this.states.push(m);
@@ -321,6 +323,16 @@ async function main() {
     assert.strictEqual(names[2], 'sam2', 'duplicate names get a number');
     assert(!JSON.stringify(a2.state).includes(a1.token), 'tokens are never broadcast');
 
+    // a tapped character hops on the big screen, a burst of taps is thinned out
+    for (let i = 0; i < 20; i++) a2.send({ t: 'poke' });
+    await host.until(() => host.pokes.length >= 1);
+    await sleep(60);
+    assert.strictEqual(host.pokes[0], host.state.players[1].id, 'the poke names the player who sent it');
+    assert(host.pokes.length <= 2, 'pokes are rate limited');
+    host.send({ t: 'poke' });
+    await sleep(30);
+    assert(host.pokes.length <= 2, 'only players can poke');
+
     // too few connected players
     a3.close();
     await host.until(() => host.state.players.filter((p) => p.connected).length === 2);
@@ -346,6 +358,13 @@ async function main() {
     await again.until(() => again.state && again.state.players.length === 10);
     const thief = await new Host().connect({ code, hostKey: 'guess' });
     assert.strictEqual(thief.error.code, 'noroom');
+
+    // the server stops opening rooms at its ceiling
+    const { Rooms } = require('../lib/rooms');
+    const small = new Rooms({ maxRooms: 2 });
+    assert(small.create() && small.create());
+    assert.strictEqual(small.create(), null, 'no room past the ceiling');
+    clearInterval(small.sweeper);
     ok('join rules, kick, room cap, host resume');
 
     // ten players get through a whole game

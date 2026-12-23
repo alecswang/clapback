@@ -23,7 +23,10 @@ const MIME = {
   '.mp3': 'audio/mpeg',
 };
 
-const rooms = new Rooms({ timescale: Number(process.env.TIMESCALE) || 1 });
+const rooms = new Rooms({
+  timescale: Number(process.env.TIMESCALE) || 1,
+  maxRooms: Number(process.env.MAX_ROOMS) || 1000,
+});
 
 function lanAddress() {
   const found = [];
@@ -117,6 +120,10 @@ wss.on('connection', (ws, req) => {
     try {
       if (msg.t === 'host:create') {
         const room = rooms.create();
+        if (!room) {
+          send(ws, { t: 'error', code: 'busy', msg: 'Every room is taken right now. Try again in a few minutes.' });
+          return;
+        }
         room.attachHost(ws);
         hostHello(ws, room, req).catch((e) => console.error(e));
       } else if (msg.t === 'host:resume') {

@@ -15,6 +15,9 @@ html.play #app {
 
 .p-form { display: flex; flex-direction: column; gap: 0.4rem; animation: slide-up 0.45s var(--out) both; }
 .p-logo { font-size: 4.6rem; margin-bottom: 1.4rem; text-shadow: 0.04em 0.035em 0 var(--yellow); }
+.p-pitch { margin: -0.8rem 0 1.2rem; font-size: 1.05rem; font-weight: 700; line-height: 1.3; }
+.p-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 1.4rem; margin-top: 1.4rem; }
+.p-links a { color: var(--paper); font-weight: 800; font-size: 0.95rem; text-underline-offset: 0.2em; }
 .p-form label { font-weight: 800; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; }
 .p-field {
   width: 100%;
@@ -43,7 +46,8 @@ html.play .btn { display: block; width: 100%; font-size: 1.7rem; padding: 0.8em 
 .p-wait .btn { margin-top: 0.6rem; }
 .p-wait .p-big { font-size: 6.4rem; color: var(--blue); text-shadow: 0.04em 0.035em 0 var(--yellow); }
 .p-link { background: none; border: none; color: var(--ink); font-weight: 700; text-decoration: underline; padding: 0.8rem; margin-top: 0.4rem; }
-.p-guy { font-size: 5.5rem; margin: 0.2rem 0 0.4rem; animation: slap 0.45s var(--out) 0.15s both; }
+.p-guy { font-size: 5.5rem; margin: 0.2rem 0 0.4rem; animation: slap 0.45s var(--out) 0.15s both; cursor: pointer; touch-action: manipulation; }
+.p-top .chip { cursor: pointer; touch-action: manipulation; }
 .p-guy svg { transform-origin: 50% 95%; animation: guy-bob 2.2s ease-in-out infinite; }
 
 /* Lights down on phones too: near-black screen, cream cards and fields stay
